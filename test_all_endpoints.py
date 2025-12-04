@@ -18,7 +18,7 @@ print("✅ Health check passed")
 print("\n2️⃣ Testing Create Schedule...")
 future_time = (datetime.now() + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%S")
 schedule_data = {
-    "recipient": "geethveer27@gmail.com",  # ✅ UPDATED EMAIL
+    "recipient": "sthitapragnya@thoughtnudge.com",  # ✅ UPDATED EMAIL
     "subject": "Automated Test Email",
     "scheduled_time": future_time,
     "timezone": "Asia/Kolkata",

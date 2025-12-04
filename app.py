@@ -28,8 +28,8 @@ sent_logs_collection = database['sent_logs']
 # Email configuration
 SMTP_SERVER_ADDRESS = 'smtp.gmail.com'
 SMTP_SERVER_PORT = 587
-SENDER_EMAIL_ADDRESS = 'annbiebtan@gmail.com'
-SENDER_EMAIL_PASSWORD = 'oczffydugecxjdjs'
+SENDER_EMAIL_ADDRESS = 'geethveer27@gmail.com'
+SENDER_EMAIL_PASSWORD = 'zhcucbiduafbllrb'
 
 # Create scheduler for background tasks
 background_scheduler = BackgroundScheduler()

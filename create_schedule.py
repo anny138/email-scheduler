@@ -6,7 +6,7 @@ future_time = (datetime.now() + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%
 
 # Create schedule
 schedule_data = {
-    "recipient": "geethveer27@gmail.com",  # Change to a real email to test
+    "recipient": "sthitapragnya@thoughtnudge.com",  # Change to a real email to test
     "subject": "Test Weather Report",
     "scheduled_time": future_time,
     "timezone": "Asia/Kolkata",

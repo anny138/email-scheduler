@@ -12,9 +12,9 @@ if not os.path.exists(csv_file):
     print("\nCreate a CSV file named 'sample_schedules.csv' with this content:")
     print("-" * 60)
     print("recipient,subject,scheduled_time,timezone,latitude,longitude")
-    print("geethveer27@gmail.com,Morning Weather,2025-12-05T08:00:00,Asia/Kolkata,12.9716,77.5946")
-    print("geethveer27@gmail.com,Afternoon Update,2025-12-05T14:00:00,Asia/Kolkata,19.0760,72.8777")
-    print("geethveer27@gmail.com,Evening Brief,2025-12-05T18:00:00,Asia/Kolkata,28.7041,77.1025")
+    print("sthitapragnya@thoughtnudge.com,Morning Weather,2025-12-05T08:00:00,Asia/Kolkata,12.9716,77.5946")
+    print("sthitapragnya@thoughtnudge.com,Afternoon Update,2025-12-05T14:00:00,Asia/Kolkata,19.0760,72.8777")
+    print("sthitapragnya@thoughtnudge.com,Evening Brief,2025-12-05T18:00:00,Asia/Kolkata,28.7041,77.1025")
     print("-" * 60)
 else:
     print(f"Uploading: {csv_file}\n")

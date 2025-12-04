@@ -9,7 +9,7 @@ future_time = (datetime.now() + timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%
 current_time = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
 schedule_data = {
-    "recipient": "geethveer27@gmail.com",  # ✅ UPDATED EMAIL
+    "recipient": "sthitapragnya@thoughtnudge.com",  # ✅ UPDATED EMAIL
     "subject": "Weather Update - Test Email",
     "scheduled_time": future_time,
     "timezone": "Asia/Kolkata",
