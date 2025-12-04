@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 future_time = (datetime.now() + timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S")
 
 schedule_data = {
-    "recipient": "test@example.com",  # Change to your email for testing
+    "recipient": "geethveer27@gmail.com",  # Change to your email for testing
     "subject": "Weather Update - Test Email",
     "scheduled_time": future_time,
     "timezone": "Asia/Kolkata",
