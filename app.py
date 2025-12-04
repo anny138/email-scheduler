@@ -139,29 +139,41 @@ def check_and_send_scheduled_emails():
             if weather_data:
                 email_content = compose_email_content(schedule, weather_data)
                 
-                print('=' * 50)
-                print('EMAIL SENT:')
-                print(f'To: {schedule["recipient"]}')
-                print(f'Subject: {schedule["subject"]}')
-                print(email_content)
-                print('=' * 50)
-                
-                schedules_collection.update_one(
-                    {'_id': schedule['_id']},
-                    {'$set': {'status': 'sent'}}
+                # ✅ ACTUALLY SEND THE EMAIL VIA SMTP
+                email_sent = send_email_via_smtp(
+                    schedule['recipient'],
+                    schedule['subject'],
+                    email_content
                 )
                 
-                log_entry = {
-                    'schedule_id': str(schedule['_id']),
-                    'recipient': schedule['recipient'],
-                    'subject': schedule['subject'],
-                    'content': email_content,
-                    'weather_data': weather_data,
-                    'sent_at': datetime.now(pytz.UTC)
-                }
-                sent_logs_collection.insert_one(log_entry)
-
-
+                if email_sent:
+                    print('=' * 50)
+                    print('✅ EMAIL SENT SUCCESSFULLY!')
+                    print(f'To: {schedule["recipient"]}')
+                    print(f'Subject: {schedule["subject"]}')
+                    print('=' * 50)
+                    
+                    # Update status to sent
+                    schedules_collection.update_one(
+                        {'_id': schedule['_id']},
+                        {'$set': {'status': 'sent'}}
+                    )
+                    
+                    # Log the sent email
+                    log_entry = {
+                        'schedule_id': str(schedule['_id']),
+                        'recipient': schedule['recipient'],
+                        'subject': schedule['subject'],
+                        'content': email_content,
+                        'weather_data': weather_data,
+                        'sent_at': datetime.now(pytz.UTC)
+                    }
+                    sent_logs_collection.insert_one(log_entry)
+                else:
+                    print(f'❌ Failed to send email to {schedule["recipient"]}')
+                    print('Check your email credentials in app.py')
+            else:
+                print(f'❌ Failed to get weather data for schedule {schedule["_id"]}')
 @app.route('/api/schedules', methods=['POST'])
 def create_new_schedule():
     """
